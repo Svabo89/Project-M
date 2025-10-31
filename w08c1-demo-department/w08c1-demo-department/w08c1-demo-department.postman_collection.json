@@ -1,0 +1,927 @@
+{
+	"info": {
+		"_postman_id": "91b2163e-d04c-4164-ac16-29a240bdabb2",
+		"name": "w08c1-demo-department",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17918067"
+	},
+	"item": [
+		{
+			"name": "Department",
+			"item": [
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response included 'Error'. Could not get department with dept_id 0\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=1",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_path}}/department?company={{studentID}}&dept_id=1",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									],
+									"query": [
+										{
+											"key": "company",
+											"value": "{{studentID}}"
+										},
+										{
+											"key": "dept_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "91"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"company\": \"kxmzgr\",\n    \"deptName\": \"Computing\",\n    \"deptNo\": \"kxmzgr-d10\",\n    \"id\": 1,\n    \"location\": \"Maine\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Successful Initial Insert\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"dept_id\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "dept_name",
+									"value": "wmc",
+									"type": "text"
+								},
+								{
+									"key": "dept_no",
+									"value": "{{studentID}}-1",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "RIT Croatia",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "company",
+											"value": "{{studentID}}",
+											"type": "text"
+										},
+										{
+											"key": "dept_name",
+											"value": "wmc",
+											"type": "text"
+										},
+										{
+											"key": "dept_no",
+											"value": "{{studentID}}-1",
+											"type": "text"
+										},
+										{
+											"key": "location",
+											"value": "RIT Croatia",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_path}}/department",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 8.0.0"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 8.0.0 Java/Azul Systems, Inc./24)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "89"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"company\": \"kxmzgr\",\n    \"deptName\": \"wmc\",\n    \"deptNo\": \"kxmzgr-1\",\n    \"id\": 6,\n    \"location\": \"RIT Croatia\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department - ERROR - dept_no",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Bad department was not inserted, dept_no already exists.\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "dept_name",
+									"value": "mystery",
+									"type": "text"
+								},
+								{
+									"key": "dept_no",
+									"value": "{{studentID}}-bdfT",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "RIT",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department - ERROR - dept_no",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "company",
+											"value": "{{studentID}}",
+											"type": "text"
+										},
+										{
+											"key": "dept_name",
+											"value": "mystery",
+											"type": "text"
+										},
+										{
+											"key": "dept_no",
+											"value": "{{studentID}}-bdfT",
+											"type": "text"
+										},
+										{
+											"key": "location",
+											"value": "RIT",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_path}}/department",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "Content-Length",
+									"value": "57"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Department number kxmzgr-bdfT already exists.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has updated department names\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"NEW NAME\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\": \"{{good_insert_dept_id}}\",\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_name\":\"wmc\",\r\n    \"dept_no\": \"{{studentID}}-d10\",\r\n    \"location\": \"Dubrovnik\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"dept_id\": \"{{good_insert_dept_id}}\",\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_name\":\"wmc\",\r\n    \"dept_no\": \"{{studentID}}-d10\",\r\n    \"location\": \"Dubrovnik\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_path}}/department",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 8.0.0"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 8.0.0 Java/Azul Systems, Inc./24)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "89"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"company\": \"kxmzgr\",\n    \"deptName\": \"wmc\",\n    \"deptNo\": \"kxmzgr-d10\",\n    \"id\": 1,\n    \"location\": \"Dubrovnik\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department - ERROR - dept_no",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Response contained 'error'. Could not update non-existent department \", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_id\": 6,\r\n    \"dept_name\":\"wmc\",\r\n    \"dept_no\": \"{{studentID}}-1\",\r\n    \"location\": \"Maine\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department - ERROR - dept_no",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_id\": 6,\r\n    \"dept_name\":\"wmc\",\r\n    \"dept_no\": \"{{studentID}}-2\",\r\n    \"location\": \"Maine\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_path}}/department",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "Content-Length",
+									"value": "55"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"dept_no must be unique within your company.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department - ERROR - dept_id",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_id\": 666,\r\n    \"dept_name\":\"NEW NAME\",\r\n    \"dept_no\": \"{{studentID}}-d10\",\r\n    \"location\": \"Maine\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department - ERROR - dept_id",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_id\": 666,\r\n    \"dept_name\":\"NEW NAME\",\r\n    \"dept_no\": \"{{studentID}}-d10\",\r\n    \"location\": \"Maine\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_path}}/department",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "71"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"dept_id must be an existing record number for a department.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Successful Delete\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"success\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=6",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_path}}/department?company={{studentID}}&dept_id=6",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									],
+									"query": [
+										{
+											"key": "company",
+											"value": "{{studentID}}"
+										},
+										{
+											"key": "dept_id",
+											"value": "6"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "47"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": \"Department 6 from kxmzgr deleted.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Department - ERROR - ?",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// pm.test(\"Status code is 200\", function () {\r",
+									"//     pm.response.to.have.status(200);\r",
+									"// });\r",
+									"pm.test(\"Response Includes 'error'. Could Not Delete Non-Existent Department\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=666",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "666"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Department - ERROR - ?",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_path}}/department?company={{studentID}}&dept_id=666",
+									"host": [
+										"{{base_path}}"
+									],
+									"path": [
+										"department"
+									],
+									"query": [
+										{
+											"key": "company",
+											"value": "{{studentID}}"
+										},
+										{
+											"key": "dept_id",
+											"value": "666"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "Eclipse GlassFish 7.0.14"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "Servlet/6.0 JSP/3.1(Eclipse GlassFish 7.0.14 Java/Azul Systems, Inc./21)"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Content-Length",
+									"value": "55"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"Could not delete department 666 from kxmzgr\"\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					"// Creates collection variables: lastSunday, lastMonday",
+					"",
+					"function formatDate(date) {",
+					"    var d = new Date(date),",
+					"        month = '' + (d.getMonth() + 1),",
+					"        day = '' + d.getDate(),",
+					"        year = d.getFullYear();",
+					"",
+					"    if (month.length < 2) ",
+					"        month = '0' + month;",
+					"    if (day.length < 2) ",
+					"        day = '0' + day;",
+					"",
+					"    return [year, month, day].join('-');",
+					"}",
+					"",
+					"var now = new Date();",
+					"var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());",
+					"var lastSunday = new Date(today.setDate(today.getDate()-today.getDay()));",
+					"pm.collectionVariables.set(\"lastSunday\",formatDate(lastSunday))",
+					" ",
+					"var prevMonday = new Date();",
+					"prevMonday.setDate(prevMonday.getDate() - (prevMonday.getDay() + 6) % 7);",
+					"pm.collectionVariables.set(\"lastMonday\", formatDate(prevMonday)); ",
+					"",
+					"console.log(pm.collectionVariables)",
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_path",
+			"value": "http://localhost:8080/marasovic-kristina-p2-deleteme/api"
+		},
+		{
+			"key": "studentID",
+			"value": "kxmzgr"
+		},
+		{
+			"key": "good_insert_dept_id",
+			"value": "1"
+		},
+		{
+			"key": "good_delete_dept_id",
+			"value": "15"
+		},
+		{
+			"key": "good_insert_emp_id",
+			"value": "2"
+		},
+		{
+			"key": "good_delete_emp_id",
+			"value": "40"
+		},
+		{
+			"key": "dateStr",
+			"value": "2021-11-08 08:00:00"
+		},
+		{
+			"key": "dateStr2",
+			"value": "2021-11-08 17:00:00"
+		},
+		{
+			"key": "good_insert_timecard_id",
+			"value": "1"
+		},
+		{
+			"key": "good_delete_timecard_id",
+			"value": "46"
+		},
+		{
+			"key": "good_insert_manager_id",
+			"value": "36"
+		},
+		{
+			"key": "lastSunday",
+			"value": ""
+		},
+		{
+			"key": "lastMonday",
+			"value": ""
+		}
+	]
+}
